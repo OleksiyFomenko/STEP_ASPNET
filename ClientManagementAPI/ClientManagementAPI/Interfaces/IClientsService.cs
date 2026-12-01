@@ -1,13 +1,10 @@
-﻿using ClientManagementAPI.DTO;
-using ClientManagementAPI.DTO.ClientDTO;
+﻿using ClientManagementAPI.DTO.ClientDTO;
 
 namespace ClientManagementAPI.Interfaces
 {
     public interface IClientsService
     {
-        Task<PagedResult<ClientResponseDto>> GetClientsAsync(
-            ClientQueryParameters parameters,
-        CancellationToken cancellationToken);
+        Task<List<ClientResponseDto>> GetAllAsync();
 
         Task<ClientResponseDto?> GetByIdAsync(int id);
 
@@ -19,6 +16,8 @@ namespace ClientManagementAPI.Interfaces
             ClientUpdateDto dto);
 
         Task<bool> DeleteAsync(int id);
+
+
     }
 
 }

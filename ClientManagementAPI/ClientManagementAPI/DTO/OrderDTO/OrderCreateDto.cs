@@ -2,7 +2,7 @@
 
 namespace ClientManagementAPI.DTOs;
 
-public class CreateOrderDto
+public class OrderCreateDto
 {
     [Required]
     public int ClientId { get; set; }

@@ -109,6 +109,64 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsController",
+    "Method": "TestNotFound",
+    "RelativePath": "api/Clients/{id}/test-not-found",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsController",
+    "Method": "TestError",
+    "RelativePath": "api/Clients/test-error",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.FilesController",
+    "Method": "Download",
+    "RelativePath": "api/Files/download/{fileName}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "fileName",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.FilesController",
+    "Method": "Upload",
+    "RelativePath": "api/Files/upload",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ClientManagementAPI.Controllers.OrdersController",
     "Method": "GetAll",
     "RelativePath": "api/Orders",
@@ -128,7 +186,7 @@
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "ClientManagementAPI.DTOs.CreateOrderDto",
+        "Type": "ClientManagementAPI.DTOs.OrderCreateDto",
         "IsRequired": true
       }
     ],

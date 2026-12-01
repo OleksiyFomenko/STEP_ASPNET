@@ -1,11 +1,9 @@
 ﻿using AutoMapper;
 using ClientManagementAPI.Data;
-using ClientManagementAPI.DTO;
 using ClientManagementAPI.DTO.ClientDTO;
 using ClientManagementAPI.Interfaces;
 using ClientManagementAPI.Model;
 using Microsoft.EntityFrameworkCore;
-using System.Threading;
 
 namespace ClientManagementAPI.Services
 {
@@ -25,90 +23,12 @@ namespace ClientManagementAPI.Services
 
 
 
-        public async Task<PagedResult<ClientResponseDto>> GetClientsAsync(
-        ClientQueryParameters parameters, CancellationToken cancellationToken)
+        public async Task<List<ClientResponseDto>> GetAllAsync()
         {
-            // 1. Перевірка параметрів
-            int page = parameters.Page < 1
-                ? 1
-                : parameters.Page;
-
-            int size = parameters.Size < 1
-                ? 10
-                : parameters.Size;
-
-            // Обмеження максимальної кількості записів
-            size = Math.Min(size, 100);
-
-            // 2. Створення запиту
-            IQueryable<Client> query = _context.Clients
-                .AsNoTracking();
-
-            // 3. Фільтрація
-            if (!string.IsNullOrWhiteSpace(parameters.Filter))
-            {
-                string filter = parameters.Filter.Trim();
-
-                query = query.Where(c =>
-                    c.FullName.Contains(filter) ||
-                    c.Email.Contains(filter));
-            }
-
-            // 4. Підрахунок записів
-            int totalCount = await query.CountAsync(cancellationToken);
-
-            // 5. Сортування
-            query = ApplySorting(
-                query,
-                parameters.Sort,
-                parameters.Direction);
-
-            // 6. Пагінація
-            int skip = (page - 1) * size;           
-
-            var clients = await query
-                .Skip(skip)
-                .Take(size)
-                .ToListAsync(cancellationToken);
-
-            // 7. Перетворення в DTO
-            var clientDto = _mapper.Map<List<ClientResponseDto>>(clients);
-
-            // 8. Формування результату
-            return PagedResult<ClientResponseDto>.Create(
-                clientDto,
-                page,
-                size,
-                totalCount);
-        }
-
-        private IQueryable<Client> ApplySorting(
-            IQueryable<Client> query,
-            string? sort,
-            string? direction)
-        {
-            bool descending = direction?.ToLower() == "desc";
-
-            return sort?.ToLower() switch
-            {
-                "fullname" => descending
-                    ? query.OrderByDescending(c => c.FullName)
-                           .ThenByDescending(c => c.Id)
-                    : query.OrderBy(c => c.FullName)
-                           .ThenBy(c => c.Id),
-
-                "email" => descending
-                    ? query.OrderByDescending(c => c.Email)
-                           .ThenByDescending(c => c.Id)
-                    : query.OrderBy(c => c.Email)
-                           .ThenBy(c => c.Id),
-
-                "id" => descending
-                    ? query.OrderByDescending(c => c.Id)
-                    : query.OrderBy(c => c.Id),
-
-                _ => query.OrderBy(c => c.Id)
-            };
+            var clients = await _context.Clients
+                .AsNoTracking()
+                .ToListAsync();
+            return _mapper.Map<List<ClientResponseDto>>(clients);
         }
 
         public async Task<ClientResponseDto?> GetByIdAsync(int id)

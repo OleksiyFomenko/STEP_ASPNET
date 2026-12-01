@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj": {}
+    "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj": {}
   },
   "projects": {
-    "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj": {
+    "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
+        "projectUniqueName": "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
         "projectName": "ClientManagementAPI",
-        "projectPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
-        "packagesPath": "C:\\Users\\alera\\.nuget\\packages\\",
-        "outputPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\obj\\",
+        "projectPath": "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
+        "packagesPath": "C:\\Users\\o.fomenko\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "D:\\Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\alera\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\o.fomenko\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -44,8 +43,7 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        },
-        "SdkAnalysisLevel": "9.0.300"
+        }
       },
       "frameworks": {
         "net8.0": {
@@ -54,6 +52,14 @@
             "AutoMapper": {
               "target": "Package",
               "version": "[17.0.0, )"
+            },
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[12.2.0, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.34, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",
@@ -99,7 +105,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.202/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

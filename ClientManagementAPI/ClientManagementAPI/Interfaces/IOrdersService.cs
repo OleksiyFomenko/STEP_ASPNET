@@ -10,7 +10,7 @@ namespace ClientManagementAPI.Interfaces
         Task<OrderResponseDto?> GetByIdAsync(int id);
 
         Task<OrderResponseDto?> CreateAsync(
-            CreateOrderDto dto);
+            OrderCreateDto dto);
     }
 
 }

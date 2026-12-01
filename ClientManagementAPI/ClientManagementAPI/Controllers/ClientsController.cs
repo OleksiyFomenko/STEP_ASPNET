@@ -1,25 +1,20 @@
 ﻿using ClientManagementAPI.Data;
-using ClientManagementAPI.DTO;
 using ClientManagementAPI.DTO.ClientDTO;
+using ClientManagementAPI.Exceptions;
+using ClientManagementAPI.Filters;
 using ClientManagementAPI.Interfaces;
 using ClientManagementAPI.Model;
-using ClientManagementAPI.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClientManagementAPI.Controllers
 {
-    /*
-     * Тепер контролеру більше не потрібен ApplicationDbContext.
-Він працюватиме тільки через інтерфейс сервісу.
-
-     */
-
     [Route("api/[controller]")]
     [ApiController]
     public class ClientsController : ControllerBase
-    {
+    { 
         private readonly IClientsService _clientsService;
         public ClientsController(IClientsService clientsService)
         {
@@ -27,17 +22,14 @@ namespace ClientManagementAPI.Controllers
         }
 
 
+       
         // GET: api/clients
         [HttpGet]
-        public async Task<ActionResult<PagedResult<ClientResponseDto>>> GetAll(
-            [FromQuery]ClientQueryParameters parameters,
-    CancellationToken cancellationToken)
+        public async Task<ActionResult<List<ClientResponseDto>>> GetAll()
         {
-            var result = await _clientsService.GetClientsAsync(
-                parameters,
-                cancellationToken);
+            var clients = await _clientsService.GetAllAsync();
 
-            return Ok(result);
+            return Ok(clients);
         }
 
 
@@ -55,6 +47,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpPost]
+        [ServiceFilter(typeof(ValidationFilter<ClientCreateDto>))]
         public async Task<ActionResult<ClientResponseDto>> Create(
         ClientCreateDto dto)
         {
@@ -96,6 +89,26 @@ namespace ClientManagementAPI.Controllers
             }
 
             return NoContent();
+        }
+
+        [HttpGet("test-error")]
+        public IActionResult TestError()
+        {
+            throw new Exception("This is a test exeption");
+        }
+
+        [HttpGet("{id}/test-not-found")]
+        public IActionResult TestNotFound(int id)
+        {
+            throw new ClientNotFoundException(id);
+        }
+
+        [HttpGet ("divide")]
+        public IActionResult Divide()
+        {
+            var result = 10 / int.Parse("0");
+
+            return Ok(result);
         }
     }
 

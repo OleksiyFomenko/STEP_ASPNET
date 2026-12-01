@@ -46,7 +46,7 @@ namespace ClientManagementAPI.Services
         }
 
         public async Task<OrderResponseDto?> CreateAsync(
-            CreateOrderDto dto)
+            OrderCreateDto dto)
         {
             var client = await _context.Clients
                 .FindAsync(dto.ClientId);

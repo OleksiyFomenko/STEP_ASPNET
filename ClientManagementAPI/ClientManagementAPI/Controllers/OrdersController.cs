@@ -37,7 +37,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CreateOrderDto dto)
+        public async Task<IActionResult> Create(OrderCreateDto dto)
         {
             var order = await _ordersService.CreateAsync(dto);
 
