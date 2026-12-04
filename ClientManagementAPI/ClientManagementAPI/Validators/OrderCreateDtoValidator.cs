@@ -1,5 +1,5 @@
 ﻿using ClientManagementAPI.DTOs;
-using ClientManagementAPI.Interfaces;
+using ClientManagementAPI.Services.Interfaces;
 using FluentValidation;
 
 namespace ClientManagementAPI.Validators

@@ -1,100 +1,108 @@
 ﻿using AutoMapper;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
-using ClientManagementAPI.Interfaces;
 using ClientManagementAPI.Model;
+using ClientManagementAPI.Repository.Interfaces;
+using ClientManagementAPI.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClientManagementAPI.Services
 {
     public class ClientsService : IClientsService
     {
-
-        private readonly ApplicationDbContext _context;
+        private readonly IClientsRepository _repository;
         private readonly IMapper _mapper;
 
         public ClientsService(
-            ApplicationDbContext context,
+            IClientsRepository repository,
             IMapper mapper)
         {
-            _context = context;
+            _repository = repository;
             _mapper = mapper;
-        }
-
-
-
-        public async Task<List<ClientResponseDto>> GetAllAsync()
-        {
-            var clients = await _context.Clients
-                .AsNoTracking()
-                .ToListAsync();
-            return _mapper.Map<List<ClientResponseDto>>(clients);
         }
 
         public async Task<ClientResponseDto?> GetByIdAsync(int id)
         {
-            var client = await _context.Clients.AsNoTracking()
-                                                .FirstOrDefaultAsync(c => c.Id == id);
+            var client = await _repository.GetByIdAsync(id);
+
             if (client == null)
-            {
                 return null;
-            }
 
             return _mapper.Map<ClientResponseDto>(client);
         }
 
-        public async Task<bool> UpdateAsync(
-        int id,
-        ClientUpdateDto dto)
+        public async Task<IEnumerable<ClientResponseDto>> GetAllAsync()
         {
-            var client = await _context.Clients
-                .FirstOrDefaultAsync(c => c.Id == id);
+            var clients = await _repository.GetAllAsync();
 
-            if (client == null)
-            {
-                return false;
-            }
-
-            _mapper.Map(dto, client);
-
-            await _context.SaveChangesAsync();
-
-            return true;
+            return _mapper.Map<IEnumerable<ClientResponseDto>>(clients);
         }
 
-        public async Task<ClientResponseDto> CreateAsync(
-         ClientCreateDto dto)
+        public async Task<ClientResponseDto> CreateAsync(ClientCreateDto dto)
         {
+            var existingClient = await _repository.GetByEmailAsync(dto.Email);
+
+            if (existingClient != null)
+            {
+                throw new InvalidOperationException(
+                    "Client with this email already exists."
+                );
+            }
+
             var client = _mapper.Map<Client>(dto);
 
             client.RegistrationDate = DateTime.UtcNow;
 
-            _context.Clients.Add(client);
+            await _repository.AddAsync(client);
 
-            await _context.SaveChangesAsync();
+            await _repository.SaveChangesAsync();
 
             return _mapper.Map<ClientResponseDto>(client);
         }
 
-
-
-        public async Task<bool> DeleteAsync(int id)
+        public async Task<ClientResponseDto> UpdateAsync(
+            int id,
+            ClientUpdateDto dto)
         {
-            var client = await _context.Clients
-                .FirstOrDefaultAsync(c => c.Id == id);
+            var client = await _repository.GetByIdAsync(id);
 
             if (client == null)
             {
-                return false;
+                throw new KeyNotFoundException(
+                    $"Client with ID {id} was not found."
+                );
             }
 
-            _context.Clients.Remove(client);
+            var existingClient = await _repository.GetByEmailAsync(dto.Email);
 
-            await _context.SaveChangesAsync();
+            if (existingClient != null && existingClient.Id != id)
+            {
+                throw new InvalidOperationException(
+                    "Client with this email already exists."
+                );
+            }
 
-            return true;
+            _mapper.Map(dto, client);
+
+            await _repository.SaveChangesAsync();
+
+            return _mapper.Map<ClientResponseDto>(client);
         }
 
+        public async Task DeleteAsync(int id)
+        {
+            var client = await _repository.GetByIdAsync(id);
 
+            if (client == null)
+            {
+                throw new KeyNotFoundException(
+                    $"Client with ID {id} was not found."
+                );
+            }
+
+            await _repository.DeleteAsync(client);
+
+            await _repository.SaveChangesAsync();
+        }
     }
 }

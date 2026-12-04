@@ -1,5 +1,5 @@
 ﻿using ClientManagementAPI.DTO.FileDTO;
-using ClientManagementAPI.Interfaces;
+using ClientManagementAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClientManagementAPI.Controllers

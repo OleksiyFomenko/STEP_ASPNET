@@ -1,10 +1,12 @@
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
 using ClientManagementAPI.Filters;
-using ClientManagementAPI.Interfaces;
 using ClientManagementAPI.Middleware;
 using ClientManagementAPI.Profiles;
+using ClientManagementAPI.Repository.Interfaces;
+using ClientManagementAPI.Repository;
 using ClientManagementAPI.Services;
+using ClientManagementAPI.Services.Interfaces;
 using ClientManagementAPI.Validators;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +23,15 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
+builder.Services.AddTransient<ITransientService, TransientService>();
+
+builder.Services.AddScoped<IScopedService, ScopedService>();
+
+builder.Services.AddSingleton<ISingletonService, SingletonService>();
+
+
+
+builder.Services.AddScoped<IClientsRepository, ClientsRepository>();
 builder.Services.AddScoped<IClientsService, ClientsService>();
 builder.Services.AddScoped<IFileService, FileService>();
 

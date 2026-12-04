@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.FileDTO;
-using ClientManagementAPI.Interfaces;
 using ClientManagementAPI.Model;
+using ClientManagementAPI.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClientManagementAPI.Services
