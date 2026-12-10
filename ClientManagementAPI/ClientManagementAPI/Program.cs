@@ -56,7 +56,7 @@ app.Use(async (context, next) =>
 });
 
 app.UseMiddleware<RequestIdMiddleware>();
-app.UseMiddleware<ExceptionMiddleware>();
+//app.UseMiddleware<ExceptionMiddleware>();
 app.UseExceptionHandler();
 
 app.UseMiddleware<ErrorHandlingMiddleware>();
@@ -76,3 +76,4 @@ app.MapControllers();
 
 app.Run();
 
+public partial class Program { }

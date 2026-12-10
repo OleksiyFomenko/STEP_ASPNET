@@ -3,8 +3,16 @@
   "WorkspaceRootPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\tests\\controllers\\clientscontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\tests\\controllers\\clientscontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\tests\\integrationtests\\controllers\\clientscontrollerintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\tests\\integrationtests\\controllers\\clientscontrollerintegrationtests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\tests\\customwebapplicationfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\tests\\customwebapplicationfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\migrations\\20261117165424_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\migrations\\20261117165424_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +22,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 252,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ClientsControllerTests.cs",
-              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\Controllers\\ClientsControllerTests.cs",
-              "RelativeDocumentMoniker": "ClientManagementAPI\\Tests\\Controllers\\ClientsControllerTests.cs",
-              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\Controllers\\ClientsControllerTests.cs",
-              "RelativeToolTip": "ClientManagementAPI\\Tests\\Controllers\\ClientsControllerTests.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAnAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "20261117165424_InitialCreate.cs",
+              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Migrations\\20261117165424_InitialCreate.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\Migrations\\20261117165424_InitialCreate.cs",
+              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Migrations\\20261117165424_InitialCreate.cs",
+              "RelativeToolTip": "ClientManagementAPI\\Migrations\\20261117165424_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T18:40:58.783Z",
+              "WhenOpened": "2026-12-10T13:23:31.43Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CustomWebApplicationFactory.cs",
+              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\CustomWebApplicationFactory.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\Tests\\CustomWebApplicationFactory.cs",
+              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\CustomWebApplicationFactory.cs",
+              "RelativeToolTip": "ClientManagementAPI\\Tests\\CustomWebApplicationFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T13:21:24.559Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ClientsControllerIntegrationTests.cs",
+              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\IntegrationTests\\Controllers\\ClientsControllerIntegrationTests.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\Tests\\IntegrationTests\\Controllers\\ClientsControllerIntegrationTests.cs",
+              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Tests\\IntegrationTests\\Controllers\\ClientsControllerIntegrationTests.cs",
+              "RelativeToolTip": "ClientManagementAPI\\Tests\\IntegrationTests\\Controllers\\ClientsControllerIntegrationTests.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAYwDkAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T13:11:20.345Z",
               "EditorCaption": ""
             }
           ]

@@ -3,6 +3,7 @@ using ClientManagementAPI.DTO.ClientDTO;
 using ClientManagementAPI.Exceptions;
 using ClientManagementAPI.Filters;
 using ClientManagementAPI.Model;
+using ClientManagementAPI.Services;
 using ClientManagementAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -53,12 +54,40 @@ namespace ClientManagementAPI.Controllers
             );
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateClient(
+    int id,
+    ClientUpdateDto dto)
         {
-            await _service.DeleteAsync(id);
+            var result = await _service.UpdateAsync(id, dto);
+
+            if (result.Id == null)
+            {
+                return NotFound();
+            }
 
             return NoContent();
         }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        { 
+            // можна зробити або так, або перехоплювач помилок 
+            try
+            {
+                await _service.DeleteAsync(id);
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new
+                {
+                    message = ex.Message
+                });
+            }
+        }
+
     }
 }

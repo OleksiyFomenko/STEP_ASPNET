@@ -14,6 +14,9 @@ namespace ClientManagementAPI.Profiles
 
             CreateMap<Client, ClientUpdateDto>();
 
+            // забули це додати
+            CreateMap<ClientUpdateDto, Client>();
+
             CreateMap<Client, ClientResponseDto>();
         }
     }
