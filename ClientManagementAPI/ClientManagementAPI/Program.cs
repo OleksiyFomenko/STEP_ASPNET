@@ -1,15 +1,23 @@
+using ClientManagementAPI.Configuration;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
 using ClientManagementAPI.Filters;
 using ClientManagementAPI.Middleware;
+using ClientManagementAPI.Models;
 using ClientManagementAPI.Profiles;
-using ClientManagementAPI.Repository.Interfaces;
 using ClientManagementAPI.Repository;
+using ClientManagementAPI.Repository.Interfaces;
 using ClientManagementAPI.Services;
 using ClientManagementAPI.Services.Interfaces;
 using ClientManagementAPI.Validators;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using System.Text;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,13 +31,94 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     )
 );
 
+builder.Services
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        // Налаштування пароля
+        options.Password.RequiredLength = 8;
+        options.Password.RequireDigit = true;
+        options.Password.RequireUppercase = true;
+        options.Password.RequireLowercase = true;
+        options.Password.RequireNonAlphanumeric = true;
+
+        // Налаштування користувача
+        options.User.RequireUniqueEmail = true;
+
+        // Налаштування блокування
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan =
+            TimeSpan.FromMinutes(15);
+
+        options.Lockout.AllowedForNewUsers = true;
+    })
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IScopedService, ScopedService>();
+
+var jwtSecret = builder.Configuration["Jwt:SecretKey"]
+    ?? throw new InvalidOperationException(
+        "JWT Secret is not configured.");
+
+// JWT Settings
+builder.Services.Configure<JwtSettings>(
+    builder.Configuration.GetSection("Jwt"));
+
+// JWT Service
+builder.Services.AddScoped<IJwtService, JwtService>();
+
+// Authentication
+var jwtSettings = builder.Configuration
+    .GetSection("Jwt")
+    .Get<JwtSettings>()!;
+
+var key = Encoding.UTF8.GetBytes(jwtSettings.SecretKey);
+
+builder.Services
+    .AddAuthentication(options =>
+    {
+        options.DefaultAuthenticateScheme =
+            JwtBearerDefaults.AuthenticationScheme;
+
+        options.DefaultChallengeScheme =
+            JwtBearerDefaults.AuthenticationScheme;
+
+        options.DefaultScheme =
+            JwtBearerDefaults.AuthenticationScheme;
+    })
+
+      .AddJwtBearer(options =>
+      {
+          options.TokenValidationParameters =
+              new TokenValidationParameters
+              {
+                  ValidateIssuer = true,
+                  ValidateAudience = true,
+                  ValidateLifetime = true,
+                  ValidateIssuerSigningKey = true,
+
+                  ValidIssuer =
+                      builder.Configuration["Jwt:Issuer"],
+
+                  ValidAudience =
+                      builder.Configuration["Jwt:Audience"],
+
+                  IssuerSigningKey =
+                      new SymmetricSecurityKey(
+                          Encoding.UTF8.GetBytes(jwtSecret)
+                      ),
+
+                  ClockSkew = TimeSpan.Zero
+              };
+      });
+
+
+
 builder.Services.AddTransient<ITransientService, TransientService>();
 
 builder.Services.AddScoped<IScopedService, ScopedService>();
 
 builder.Services.AddSingleton<ISingletonService, SingletonService>();
-
-
 
 builder.Services.AddScoped<IClientsRepository, ClientsRepository>();
 builder.Services.AddScoped<IClientsService, ClientsService>();
@@ -45,15 +134,79 @@ builder.Services.AddAutoMapper(
 );
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Введіть JWT токен"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("ReadClients", policy =>
+    {
+        policy.RequireRole(
+            "User",
+            "Manager",
+            "Admin");
+    });
+
+    options.AddPolicy("ManageClients", policy =>
+    {
+        policy.RequireRole(
+            "Manager",
+            "Admin");
+    });
+
+    options.AddPolicy("DeleteClients", policy =>
+    {
+        policy.RequireRole("Admin");
+    });
+
+    options.AddPolicy("AdminOnly", policy =>
+    {
+        policy.RequireRole("Admin");
+    });
+});
 
 var app = builder.Build();
+
 
 app.Use(async (context, next) =>
 {
     var ip = context.Connection.RemoteIpAddress;
     await next();
 });
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    await IdentitySeeder.SeedRolesAsync(services);
+    await IdentitySeeder.SeedAdminAsync(services);
+}
+
 
 app.UseMiddleware<RequestIdMiddleware>();
 //app.UseMiddleware<ExceptionMiddleware>();
@@ -69,6 +222,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

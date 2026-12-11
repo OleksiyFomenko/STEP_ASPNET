@@ -406,8 +406,6 @@ C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Connections.Abstractions.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.CookiePolicy.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cors.dll
-C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
-C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Abstractions.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Extensions.dll
@@ -492,8 +490,6 @@ C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.FileProviders.Physical.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.FileSystemGlobbing.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Http.dll
-C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
-C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Localization.Abstractions.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Localization.dll
 C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.TraceSource.dll
@@ -809,8 +805,6 @@ D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Deb
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Connections.Abstractions.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.CookiePolicy.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cors.dll
-D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.Internal.dll
-D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Abstractions.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.AspNetCore.DataProtection.Extensions.dll
@@ -905,8 +899,6 @@ D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Deb
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Hosting.Abstractions.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Hosting.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Http.dll
-D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Core.dll
-D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Identity.Stores.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Localization.Abstractions.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Localization.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\refs\Microsoft.Extensions.Logging.Configuration.dll
@@ -1133,3 +1125,13 @@ D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Deb
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\runtimes\win-x86\native\e_sqlite3.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\obj\Debug\net8.0\MvcTestingAppManifest.json
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
+D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll

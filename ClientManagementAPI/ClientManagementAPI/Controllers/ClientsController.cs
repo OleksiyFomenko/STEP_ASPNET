@@ -24,6 +24,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Policy = "ReadClients")]
         public async Task<IActionResult> GetById(int id)
         {
             var client = await _service.GetByIdAsync(id);
@@ -35,6 +36,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpGet]
+        [Authorize(Policy = "ReadClients")]
         public async Task<IActionResult> GetAll()
         {
             var clients = await _service.GetAllAsync();
@@ -43,6 +45,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = "ManageClients")]
         public async Task<IActionResult> Create(ClientCreateDto dto)
         {
             var client = await _service.CreateAsync(dto);
@@ -55,6 +58,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "ManageClients")]
         public async Task<IActionResult> UpdateClient(
     int id,
     ClientUpdateDto dto)
@@ -71,6 +75,7 @@ namespace ClientManagementAPI.Controllers
 
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "DeleteClients")]
         public async Task<IActionResult> Delete(int id)
         { 
             // можна зробити або так, або перехоплювач помилок 

@@ -1,9 +1,13 @@
 ﻿using ClientManagementAPI.Model;
+using ClientManagementAPI.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClientManagementAPI.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
+
+
     {
         public ApplicationDbContext(
             DbContextOptions<ApplicationDbContext> options)

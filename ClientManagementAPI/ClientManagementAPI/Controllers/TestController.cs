@@ -1,4 +1,5 @@
 ﻿using ClientManagementAPI.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ClientManagementAPI.Controllers
@@ -60,6 +61,15 @@ namespace ClientManagementAPI.Controllers
                 }
             });
         }
+
+
+        [Authorize]
+        [HttpGet("profile")]
+        public IActionResult GetProfile()
+        {
+            return Ok("Ви успішно авторизовані");
+        }
+
     }
 }
 
