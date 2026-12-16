@@ -1,22 +1,22 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\",
+  "WorkspaceRootPath": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\data\\identityseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\data\\identityseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|c:\\users\\o.fomenko\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\clientmanagementapi\\clientmanagementapi\\services\\ordersservice .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\services\\ordersservice .cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|c:\\users\\o.fomenko\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\clientmanagementapi\\clientmanagementapi\\cqrs\\commands\\commandshadlers\\updateclientcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\cqrs\\commands\\commandshadlers\\updateclientcommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|c:\\users\\o.fomenko\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\clientmanagementapi\\clientmanagementapi\\cqrs\\commands\\updateclientcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\cqrs\\commands\\updateclientcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|d:\\work\\tmp\\itemsapi\\step_aspnet\\clientmanagementapi\\clientmanagementapi\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|c:\\users\\o.fomenko\\\u043D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\clientmanagementapi\\clientmanagementapi\\services\\clientsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0DEC3CFD-AEA5-42A1-89C1-3D7B65BCD2B6}|ClientManagementAPI\\ClientManagementAPI.csproj|solutionrelative:clientmanagementapi\\services\\clientsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -25,59 +25,59 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 225,
-          "SelectedChildIndex": 1,
+          "DockedWidth": 211,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "ClientManagementAPI\\Controllers\\AuthController.cs",
-              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "ClientManagementAPI\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAiwBQAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T18:23:47.226Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "IdentitySeeder.cs",
-              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Data\\IdentitySeeder.cs",
-              "RelativeDocumentMoniker": "ClientManagementAPI\\Data\\IdentitySeeder.cs",
-              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Data\\IdentitySeeder.cs",
-              "RelativeToolTip": "ClientManagementAPI\\Data\\IdentitySeeder.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAiAAAAAAAAAA==",
+              "Title": "OrdersService .cs",
+              "DocumentMoniker": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\Services\\OrdersService .cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\Services\\OrdersService .cs",
+              "ToolTip": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\Services\\OrdersService .cs",
+              "RelativeToolTip": "ClientManagementAPI\\Services\\OrdersService .cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAA/AAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T17:43:51.606Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "ClientManagementAPI\\Controllers\\AdminController.cs",
-              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "ClientManagementAPI\\Controllers\\AdminController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T17:41:29.131Z",
+              "WhenOpened": "2026-12-15T18:42:38.579Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "UsersController.cs",
-              "DocumentMoniker": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\UsersController.cs",
-              "RelativeDocumentMoniker": "ClientManagementAPI\\Controllers\\UsersController.cs",
-              "ToolTip": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\Controllers\\UsersController.cs",
-              "RelativeToolTip": "ClientManagementAPI\\Controllers\\UsersController.cs",
-              "ViewState": "AgIAAGoAAAAAAAAAAAAiwLAAAAAiAAAAAAAAAA==",
+              "Title": "UpdateClientCommandHandler.cs",
+              "DocumentMoniker": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\CQRS\\Commands\\CommandsHadlers\\UpdateClientCommandHandler.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\CQRS\\Commands\\CommandsHadlers\\UpdateClientCommandHandler.cs",
+              "ToolTip": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\CQRS\\Commands\\CommandsHadlers\\UpdateClientCommandHandler.cs",
+              "RelativeToolTip": "ClientManagementAPI\\CQRS\\Commands\\CommandsHadlers\\UpdateClientCommandHandler.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-11T16:54:25.057Z",
+              "WhenOpened": "2026-12-15T18:40:10.452Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UpdateClientCommand.cs",
+              "DocumentMoniker": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\CQRS\\Commands\\UpdateClientCommand.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\CQRS\\Commands\\UpdateClientCommand.cs",
+              "ToolTip": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\CQRS\\Commands\\UpdateClientCommand.cs",
+              "RelativeToolTip": "ClientManagementAPI\\CQRS\\Commands\\UpdateClientCommand.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T18:40:07.122Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ClientsService.cs",
+              "DocumentMoniker": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\Services\\ClientsService.cs",
+              "RelativeDocumentMoniker": "ClientManagementAPI\\Services\\ClientsService.cs",
+              "ToolTip": "C:\\Users\\o.fomenko\\\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430\\ClientManagementAPI\\ClientManagementAPI\\Services\\ClientsService.cs",
+              "RelativeToolTip": "ClientManagementAPI\\Services\\ClientsService.cs",
+              "ViewState": "AQIAABMAAAAAAAAAAAAgwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T18:09:23.937Z",
               "EditorCaption": ""
             }
           ]

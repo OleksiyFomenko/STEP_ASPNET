@@ -1135,3 +1135,5 @@ D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Deb
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Core.dll
 D:\Work\TMP\ItemsApi\STEP_ASPNET\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\MediatR.dll
+C:\Users\o.fomenko\Новая папка\ClientManagementAPI\ClientManagementAPI\bin\Debug\net8.0\MediatR.Contracts.dll

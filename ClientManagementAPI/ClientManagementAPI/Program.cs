@@ -1,4 +1,5 @@
 using ClientManagementAPI.Configuration;
+using ClientManagementAPI.CQRS.Commands;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
 using ClientManagementAPI.Filters;
@@ -112,6 +113,13 @@ builder.Services
               };
       });
 
+
+
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(
+        typeof(CreateClientCommand).Assembly);
+});
 
 
 builder.Services.AddTransient<ITransientService, TransientService>();
