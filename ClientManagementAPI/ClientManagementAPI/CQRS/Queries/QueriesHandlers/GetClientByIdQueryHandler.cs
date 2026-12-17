@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
+using ClientManagementAPI.Repository.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,32 +10,31 @@ namespace ClientManagementAPI.CQRS.Queries.QueriesHandlers
     public class GetClientByIdQueryHandler
     : IRequestHandler<GetClientByIdQuery, ClientResponseDto?>
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IClientsRepository _repository;
         private readonly IMapper _mapper;
 
         public GetClientByIdQueryHandler(
-            ApplicationDbContext context,
+            IClientsRepository repository,
             IMapper mapper)
         {
-            _context = context;
+            _repository = repository;
             _mapper = mapper;
         }
 
-        public async Task<ClientResponseDto?> Handle(
+        public async Task<ClientResponseDto> Handle(
             GetClientByIdQuery request,
             CancellationToken cancellationToken)
         {
-            var client = await _context.Clients
-                .AsNoTracking()
-                .FirstOrDefaultAsync(
-                    x => x.Id == request.Id,
-                    cancellationToken);
+            var client = await _repository.GetByIdAsync(request.Id);
 
             if (client == null)
-                return null;
+            {
+                throw new KeyNotFoundException(
+                    $"Client with ID {request.Id} was not found."
+                );
+            }
 
             return _mapper.Map<ClientResponseDto>(client);
         }
     }
-
 }

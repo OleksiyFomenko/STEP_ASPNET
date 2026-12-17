@@ -22,51 +22,57 @@ namespace ClientManagementAPI.Controllers
         public async Task<IActionResult> GetAll(
             CancellationToken cancellationToken)
         {
-            var clients = await _sender.Send(
-                new GetAllClientsQuery(),
-                cancellationToken);
+            var query = new GetAllClientsQuery();
+            
+            var result = await _sender.Send(
+           query,
+           cancellationToken
+       );
 
-            return Ok(clients);
+            return Ok(result);
         }
 
         // GET: api/clients/5
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(
-            int id,
-            CancellationToken cancellationToken)
+    int id,
+    CancellationToken cancellationToken)
         {
-            var client = await _sender.Send(
-                new GetClientByIdQuery { Id = id },
-                cancellationToken);
+            var query = new GetClientByIdQuery(id);
 
-            if (client == null)
-                return NotFound();
+            var result = await _sender.Send(
+                query,
+                cancellationToken
+            );
 
-            return Ok(client);
+            return Ok(result);
         }
+
 
         // POST: api/clients
         [HttpPost]
         public async Task<IActionResult> Create(
-            ClientCreateDto dto,
-            CancellationToken cancellationToken)
+    ClientCreateDto dto,
+    CancellationToken cancellationToken)
         {
-            var command = new CreateClientCommand
-            {
-                FullName = dto.FullName,
-                Email = dto.Email,
-                Phone = dto.Phone
-            };
+            var command = new CreateClientCommand(
+                dto.FullName,
+                dto.Email,
+                dto.Phone
+            );
 
-            var clientId = await _sender.Send(
+            var result = await _sender.Send(
                 command,
-                cancellationToken);
+                cancellationToken
+            );
 
             return CreatedAtAction(
                 nameof(GetById),
-                new { id = clientId },
-                new { id = clientId });
+                new { id = result.Id },
+                result
+            );
         }
+
 
         // PUT: api/clients/5
         [HttpPut("{id}")]
@@ -75,19 +81,19 @@ namespace ClientManagementAPI.Controllers
             ClientUpdateDto dto,
             CancellationToken cancellationToken)
         {
-            var command = new UpdateClientCommand
-            {
-                Id = id,
-                FullName = dto.FullName,
-                Email = dto.Email,
-                Phone = dto.Phone
-            };
+            var command = new UpdateClientCommand(
+                id,
+                dto.FullName,
+                dto.Email,
+                dto.Phone);
 
-            await _sender.Send(
+
+            var result = await _sender.Send(
                 command,
-                cancellationToken);
+                cancellationToken
+            );
 
-            return NoContent();
+            return Ok(result);
         }
 
         // DELETE: api/clients/5
@@ -96,8 +102,9 @@ namespace ClientManagementAPI.Controllers
             int id,
             CancellationToken cancellationToken)
         {
+            var command = new DeleteClientCommand(id);
             await _sender.Send(
-                new DeleteClientCommand { Id = id },
+                command,
                 cancellationToken);
 
             return NoContent();

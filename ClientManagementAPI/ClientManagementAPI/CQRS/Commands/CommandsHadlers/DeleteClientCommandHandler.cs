@@ -1,5 +1,7 @@
-﻿using ClientManagementAPI.CQRS.Commands;
+﻿using AutoMapper;
+using ClientManagementAPI.CQRS.Commands;
 using ClientManagementAPI.Data;
+using ClientManagementAPI.Repository.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,32 +10,30 @@ namespace ClientManagementAPI.CQRS.Commands.Hadlers
     public class DeleteClientCommandHandler
     : IRequestHandler<DeleteClientCommand>
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IClientsRepository _repository;
 
         public DeleteClientCommandHandler(
-            ApplicationDbContext context)
+            IClientsRepository repository)
         {
-            _context = context;
+            _repository = repository;
         }
 
         public async Task Handle(
-            DeleteClientCommand request,
-            CancellationToken cancellationToken)
+        DeleteClientCommand request,
+        CancellationToken cancellationToken)
         {
-            var client = await _context.Clients
-                .FirstOrDefaultAsync(
-                    x => x.Id == request.Id,
-                    cancellationToken);
+            var client = await _repository.GetByIdAsync(request.Id);
 
             if (client == null)
             {
                 throw new KeyNotFoundException(
-                    $"Client with ID {request.Id} not found.");
+                    $"Client with ID {request.Id} was not found."
+                );
             }
 
-            _context.Clients.Remove(client);
+            _repository.DeleteAsync(client);
 
-            await _context.SaveChangesAsync(cancellationToken);
+            await _repository.SaveChangesAsync();
         }
     }
 }

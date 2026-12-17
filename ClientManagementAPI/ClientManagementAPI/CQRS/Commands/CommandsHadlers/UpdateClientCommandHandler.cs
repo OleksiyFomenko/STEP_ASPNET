@@ -1,53 +1,57 @@
-﻿using ClientManagementAPI.Data;
+﻿using AutoMapper;
+using ClientManagementAPI.Data;
+using ClientManagementAPI.DTO.ClientDTO;
+using ClientManagementAPI.Repository.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClientManagementAPI.CQRS.Commands.CommandsHadlers
 {
     public class UpdateClientCommandHandler
-    : IRequestHandler<UpdateClientCommand>
+    : IRequestHandler<UpdateClientCommand, ClientResponseDto>
     {
-        private readonly ApplicationDbContext _context;
+        private readonly IClientsRepository _repository;
+        private readonly IMapper _mapper;
 
         public UpdateClientCommandHandler(
-            ApplicationDbContext context)
+            IClientsRepository repository,
+            IMapper mapper)
         {
-            _context = context;
+            _repository = repository;
+            _mapper = mapper;
         }
 
-        public async Task Handle(
+        public async Task<ClientResponseDto> Handle(
             UpdateClientCommand request,
             CancellationToken cancellationToken)
         {
-            var client = await _context.Clients
-                .FirstOrDefaultAsync(
-                    x => x.Id == request.Id,
-                    cancellationToken);
+            var client = await _repository.GetByIdAsync(request.Id);
 
             if (client == null)
             {
                 throw new KeyNotFoundException(
-                    $"Client with ID {request.Id} not found.");
+                    $"Client with ID {request.Id} was not found."
+                );
             }
 
-            var emailExists = await _context.Clients
-                .AnyAsync(
-                    x => x.Email == request.Email &&
-                         x.Id != request.Id,
-                    cancellationToken);
+            var existingClient =
+                await _repository.GetByEmailAsync(request.Email);
 
-            if (emailExists)
+            if (existingClient != null &&
+                existingClient.Id != request.Id)
             {
                 throw new InvalidOperationException(
-                    "Email is already used by another client.");
+                    "Email is already used by another client."
+                );
             }
 
             client.FullName = request.FullName;
             client.Email = request.Email;
             client.Phone = request.Phone;
 
-            await _context.SaveChangesAsync(cancellationToken);
+            await _repository.SaveChangesAsync();
+
+            return _mapper.Map<ClientResponseDto>(client);
         }
     }
 }
-

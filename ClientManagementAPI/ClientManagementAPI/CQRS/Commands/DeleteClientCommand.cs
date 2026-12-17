@@ -2,9 +2,6 @@
 
 namespace ClientManagementAPI.CQRS.Commands
 {
-    public class DeleteClientCommand : IRequest
-    {
-        public int Id { get; set; }
-    }
+    public record DeleteClientCommand(int Id) : IRequest;
 
 }

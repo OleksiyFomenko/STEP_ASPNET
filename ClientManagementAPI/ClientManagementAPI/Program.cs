@@ -1,4 +1,5 @@
 using ClientManagementAPI.Configuration;
+using ClientManagementAPI.CQRS.Behaviors;
 using ClientManagementAPI.CQRS.Commands;
 using ClientManagementAPI.Data;
 using ClientManagementAPI.DTO.ClientDTO;
@@ -18,6 +19,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -114,11 +116,22 @@ builder.Services
       });
 
 
+builder.Services.AddValidatorsFromAssembly(
+    typeof(Program).Assembly
+);
 
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(
         typeof(CreateClientCommand).Assembly);
+
+    cfg.RegisterServicesFromAssembly(
+            typeof(Program).Assembly
+        );
+
+    cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+
 });
 
 

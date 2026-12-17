@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "aBeiaweS1zZdIQiC1AFj0njnkhQpFX+zEHsAXfrgeVbjmR177fNIHyVGPz/zcXAvsayKg/0EG2dSqY+pva1F9Q==",
+  "dgSpecHash": "rmKIGHX/amNH2HcCPWhrMRYlLmz42FMVSrQcXaU6TEoUrSrZE3MzyU41CYJ4bf1uNGFgUdfdhwp+G1D8W/7TsQ==",
   "success": true,
   "projectFilePath": "C:\\Users\\o.fomenko\\Новая папка\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
   "expectedPackageFiles": [
@@ -9,6 +9,7 @@
     "C:\\Users\\o.fomenko\\.nuget\\packages\\azure.identity\\1.12.1\\azure.identity.1.12.1.nupkg.sha512",
     "C:\\Users\\o.fomenko\\.nuget\\packages\\castle.core\\5.2.1\\castle.core.5.2.1.nupkg.sha512",
     "C:\\Users\\o.fomenko\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
+    "C:\\Users\\o.fomenko\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.2.0\\fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
     "C:\\Users\\o.fomenko\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\o.fomenko\\.nuget\\packages\\mediatr\\14.3.0\\mediatr.14.3.0.nupkg.sha512",
     "C:\\Users\\o.fomenko\\.nuget\\packages\\mediatr.contracts\\2.0.1\\mediatr.contracts.2.0.1.nupkg.sha512",

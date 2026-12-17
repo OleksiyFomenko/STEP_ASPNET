@@ -3,8 +3,6 @@ using MediatR;
 
 namespace ClientManagementAPI.CQRS.Queries
 {
-    public class GetAllClientsQuery
-     : IRequest<List<ClientResponseDto>>
-    {
-    }
+    public record GetAllClientsQuery
+     : IRequest<List<ClientResponseDto>>;
 }

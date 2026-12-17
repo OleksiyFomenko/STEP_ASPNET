@@ -3,10 +3,6 @@ using MediatR;
 
 namespace ClientManagementAPI.CQRS.Queries
 {
-    public class GetClientByIdQuery
-    : IRequest<ClientResponseDto?>
-    {
-        public int Id { get; set; }
-    }
-
+    public record GetClientByIdQuery(int Id)
+    : IRequest<ClientResponseDto>;
 }
