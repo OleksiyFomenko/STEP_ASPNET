@@ -38,7 +38,7 @@ namespace ClientManagementAPI.Services
                 claims.Add(new Claim(ClaimTypes.Role, role));
             }
 
-            var secret = _configuration["Jwt:Secret"]
+            var secret = _configuration["Jwt:SecretKey"]
                 ?? throw new InvalidOperationException(
                     "JWT Secret is not configured.");
 

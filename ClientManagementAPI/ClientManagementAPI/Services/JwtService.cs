@@ -8,58 +8,21 @@ using System.Text;
 
 namespace ClientManagementAPI.Services
 {
-    public class JwtService : IJwtService
+    public class JwtService
     {
-        private readonly JwtSettings _settings;
+        private readonly JwtSettings _jwtSettings;
 
-        public JwtService(IOptions<JwtSettings> settings)
+        public JwtService(IOptions<JwtSettings> options)
         {
-            _settings = settings.Value;
+            _jwtSettings = options.Value;
         }
 
-        public string GenerateToken(
-            string userId,
-            string email,
-            IEnumerable<string> roles)
+        public void GenerateToken()
         {
-            var claims = new List<Claim>
-            {
-                new Claim(
-                    JwtRegisteredClaimNames.Sub,
-                    userId.ToString()),
+            string issuer = _jwtSettings.Issuer;
+            string audience = _jwtSettings.Audience;
 
-                new Claim(
-                    JwtRegisteredClaimNames.Email,
-                    email),
-
-                new Claim(
-                    JwtRegisteredClaimNames.Jti,
-                    Guid.NewGuid().ToString())
-            };
-
-            foreach (var role in roles)
-            {
-                claims.Add(new Claim(ClaimTypes.Role, role));
-            }
-
-            var key = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(_settings.SecretKey));
-
-            var credentials = new SigningCredentials(
-                key,
-                SecurityAlgorithms.HmacSha256);
-
-            var token = new JwtSecurityToken(
-                issuer: _settings.Issuer,
-                audience: _settings.Audience,
-                claims: claims,
-                expires: DateTime.UtcNow.AddMinutes(
-                    _settings.ExpirationMinutes),
-                signingCredentials: credentials
-            );
-
-            return new JwtSecurityTokenHandler()
-                .WriteToken(token);
+            int expiration = _jwtSettings.ExpirationMinutes;
         }
     }
 }

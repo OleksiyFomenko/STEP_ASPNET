@@ -18,11 +18,18 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Serilog;
 using System.Text;
 
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .CreateLogger();
+
+builder.Host.UseSerilog();
 
 builder.Services.AddControllers();
 
@@ -64,11 +71,30 @@ var jwtSecret = builder.Configuration["Jwt:SecretKey"]
         "JWT Secret is not configured.");
 
 // JWT Settings
-builder.Services.Configure<JwtSettings>(
-    builder.Configuration.GetSection("Jwt"));
+builder.Services
+    .AddOptions<JwtSettings>()
+    .Bind(builder.Configuration.GetSection("Jwt"))
+    .Validate(
+        settings => !string.IsNullOrWhiteSpace(settings.Issuer),
+        "JWT Issuer is required."
+    )
+    .Validate(
+        settings => !string.IsNullOrWhiteSpace(settings.Audience),
+        "JWT Audience is required."
+    )
+    .Validate(
+        settings => settings.SecretKey.Length >= 32,
+        "JWT Secret must contain at least 32 characters."
+    )
+    .Validate(
+        settings => settings.ExpirationMinutes > 0,
+        "JWT expiration must be greater than zero."
+    )
+    .ValidateOnStart();
+
 
 // JWT Service
-builder.Services.AddScoped<IJwtService, JwtService>();
+builder.Services.AddScoped<JwtService>();
 
 // Authentication
 var jwtSettings = builder.Configuration
@@ -225,9 +251,10 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
 
     await IdentitySeeder.SeedRolesAsync(services);
-    await IdentitySeeder.SeedAdminAsync(services);
+    //await IdentitySeeder.SeedAdminAsync(services);
 }
 
+app.UseSerilogRequestLogging();
 
 app.UseMiddleware<RequestIdMiddleware>();
 //app.UseMiddleware<ExceptionMiddleware>();

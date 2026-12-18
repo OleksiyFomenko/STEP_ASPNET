@@ -26,6 +26,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "ClientManagementAPI.Controllers.AuthController",
+    "Method": "Register",
+    "RelativePath": "api/Auth/register",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ClientManagementAPI.DTO.UserDTO.UserRegisterDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ClientManagementAPI.Controllers.ClientsController",
     "Method": "GetAll",
     "RelativePath": "api/Clients",
@@ -92,6 +108,85 @@
     "ContainingType": "ClientManagementAPI.Controllers.ClientsController",
     "Method": "Delete",
     "RelativePath": "api/Clients/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsControllerCQRS",
+    "Method": "GetAll",
+    "RelativePath": "api/ClientsControllerCQRS",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsControllerCQRS",
+    "Method": "Create",
+    "RelativePath": "api/ClientsControllerCQRS",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "ClientManagementAPI.DTO.ClientDTO.ClientCreateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsControllerCQRS",
+    "Method": "GetById",
+    "RelativePath": "api/ClientsControllerCQRS/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsControllerCQRS",
+    "Method": "Update",
+    "RelativePath": "api/ClientsControllerCQRS/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ClientManagementAPI.DTO.ClientDTO.ClientUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ClientManagementAPI.Controllers.ClientsControllerCQRS",
+    "Method": "Delete",
+    "RelativePath": "api/ClientsControllerCQRS/{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
