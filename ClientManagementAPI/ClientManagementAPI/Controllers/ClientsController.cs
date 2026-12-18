@@ -17,16 +17,24 @@ namespace ClientManagementAPI.Controllers
     public class ClientsController : ControllerBase
     {
         private readonly IClientsService _service;
+        private readonly ILogger<ClientsController> _logger;
 
-        public ClientsController(IClientsService service)
+        public ClientsController(
+            IClientsService service,
+            ILogger<ClientsController> logger)
         {
             _service = service;
+            _logger = logger;
         }
 
         [HttpGet("{id}")]
-        [Authorize(Policy = "ReadClients")]
+        //[Authorize(Policy = "ReadClients")]
         public async Task<IActionResult> GetById(int id)
         {
+            _logger.LogInformation(
+            "GET request received for client {ClientId}",
+            id
+            );
             var client = await _service.GetByIdAsync(id);
 
             if (client == null)

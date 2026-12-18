@@ -5,6 +5,7 @@ using ClientManagementAPI.Model;
 using ClientManagementAPI.Repository.Interfaces;
 using ClientManagementAPI.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace ClientManagementAPI.Services
 {
@@ -12,22 +13,39 @@ namespace ClientManagementAPI.Services
     {
         private readonly IClientsRepository _repository;
         private readonly IMapper _mapper;
+        private readonly ILogger<ClientsService> _logger;
+
 
         public ClientsService(
             IClientsRepository repository,
-            IMapper mapper)
+            IMapper mapper,
+            ILogger<ClientsService> logger)
+
         {
             _repository = repository;
             _mapper = mapper;
+            _logger = logger;
         }
 
         public async Task<ClientResponseDto?> GetByIdAsync(int id)
         {
+            _logger.LogInformation(
+                "Getting client with ID {ClientId}",
+                id);
             var client = await _repository.GetByIdAsync(id);
 
             if (client == null)
-                return null;
+            {
+                _logger.LogWarning(
+                    "Client with ID {ClientId} was not found",
+                id);
 
+                return null;
+            }                
+
+            _logger.LogInformation(
+               "Client with ID {ClientId} retrieved successfully",
+                id);
             return _mapper.Map<ClientResponseDto>(client);
         }
 

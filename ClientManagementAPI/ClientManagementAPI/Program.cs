@@ -254,7 +254,32 @@ using (var scope = app.Services.CreateScope())
     //await IdentitySeeder.SeedAdminAsync(services);
 }
 
-app.UseSerilogRequestLogging();
+app.UseSerilogRequestLogging(options =>
+{
+    options.MessageTemplate =
+        "HTTP {RequestMethod} {RequestPath} responded {StatusCode} in {Elapsed:0.0000} ms";
+
+    options.GetLevel = (httpContext, elapsed, exception) =>
+    {
+        if (exception != null)
+        {
+            return Serilog.Events.LogEventLevel.Error;
+        }
+
+        if (httpContext.Response.StatusCode >= 500)
+        {
+            return Serilog.Events.LogEventLevel.Error;
+        }
+
+        if (httpContext.Response.StatusCode >= 400)
+        {
+            return Serilog.Events.LogEventLevel.Warning;
+        }
+
+        return Serilog.Events.LogEventLevel.Information;
+    };
+});
+
 
 app.UseMiddleware<RequestIdMiddleware>();
 //app.UseMiddleware<ExceptionMiddleware>();
