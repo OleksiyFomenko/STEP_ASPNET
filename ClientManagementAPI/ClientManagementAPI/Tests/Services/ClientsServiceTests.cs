@@ -17,6 +17,7 @@ namespace ClientManagementAPI.Tests.Services
     {
         private readonly Mock<IClientsRepository> _mockRepository;
         private readonly Mock<IMapper> _mockMapper;
+        private readonly Mock<ILogger<ClientsService>> _mockLogger;
 
         private readonly ClientsService _service;
 
@@ -28,7 +29,8 @@ namespace ClientManagementAPI.Tests.Services
 
             _service = new ClientsService(
                 _mockRepository.Object,
-                _mockMapper.Object
+                _mockMapper.Object,
+                _mockLogger.Object
             );
         }
 

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClientManagementAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d62e4e4f83bd138eb8a5231f8cf4bdfd578f8840")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5dc67f8f121018dcf44a1daf5fc1391a6c9edf78")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClientManagementAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClientManagementAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

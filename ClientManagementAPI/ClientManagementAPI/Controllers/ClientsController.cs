@@ -28,7 +28,7 @@ namespace ClientManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        //[Authorize(Policy = "ReadClients")]
+        [Authorize(Policy = "ReadClients")]
         public async Task<IActionResult> GetById(int id)
         {
             _logger.LogInformation(

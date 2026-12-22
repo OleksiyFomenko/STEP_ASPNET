@@ -10,16 +10,15 @@ namespace ClientManagementAPI.Data
         {
             var roleManager = serviceProvider
                 .GetRequiredService<RoleManager<IdentityRole>>();
-            /*
+            
             string[] roles =
             {
                 "Admin",
                 "Manager",
                 "User"
             };
-            */
-            string role = "Admin";
-            /*
+            
+            
             foreach (var role in roles)
             {
                 var roleExists = await roleManager
@@ -31,16 +30,8 @@ namespace ClientManagementAPI.Data
                         new IdentityRole(role)
                     );
                 }
-            }*/
-            /*
-            var roleExists = await roleManager
-                    .RoleExistsAsync(role);
-            if (!roleExists)
-            {
-                await roleManager.CreateAsync(
-                    new IdentityRole(role)
-                );
-            }
+            }           
+            
         }
         public static async Task SeedAdminAsync(
     IServiceProvider serviceProvider)
@@ -91,7 +82,7 @@ namespace ClientManagementAPI.Data
                     throw new Exception(
                         "Не вдалося призначити роль Admin");
                 }
-            }*/
+            }
         }
 
     }

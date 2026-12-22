@@ -6873,7 +6873,7 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\alera\\.nuget\\packages\\": {},
+    "D:\\Nuget\\Packages": {},
     "D:\\Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
@@ -6882,7 +6882,7 @@
       "projectUniqueName": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
       "projectName": "ClientManagementAPI",
       "projectPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\ClientManagementAPI.csproj",
-      "packagesPath": "C:\\Users\\alera\\.nuget\\packages\\",
+      "packagesPath": "D:\\Nuget\\Packages",
       "outputPath": "D:\\Work\\TMP\\ItemsApi\\STEP_ASPNET\\ClientManagementAPI\\ClientManagementAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [

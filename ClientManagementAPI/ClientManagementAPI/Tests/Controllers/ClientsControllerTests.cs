@@ -1,5 +1,6 @@
 ﻿using ClientManagementAPI.Controllers;
 using ClientManagementAPI.DTO.ClientDTO;
+using ClientManagementAPI.Services;
 using ClientManagementAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -10,6 +11,7 @@ namespace ClientManagementAPI.Tests.Controllers
     public class ClientsControllerTests
     {
         private readonly Mock<IClientsService> _mockService;
+        private readonly Mock<ILogger<ClientsController>> _mockLogger;
 
         private readonly ClientsController _controller;
         public ClientsControllerTests()
@@ -17,7 +19,8 @@ namespace ClientManagementAPI.Tests.Controllers
             _mockService = new Mock<IClientsService>();
 
             _controller = new ClientsController(
-                _mockService.Object
+                _mockService.Object,
+                _mockLogger.Object
             );
         }
 
